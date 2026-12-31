@@ -367,18 +367,6 @@ export default function Invitation({ guest }: { guest?: string }) {
               style={{ borderRadius: "clamp(30px,7vw,78px) clamp(30px,7vw,78px) 20px 20px", border: "1px solid rgba(184,147,74,0.3)" }}
             />
             <div className="relative">
-              <div
-                className="mx-auto mb-8 w-[min(88%,360px)] overflow-hidden"
-                style={{ aspectRatio: "4 / 5", borderRadius: "200px 200px 16px 16px", border: "1px solid rgba(184,147,74,0.6)", boxShadow: "0 24px 48px -24px rgba(90,65,25,0.5)", padding: 6, background: "rgba(255,253,248,0.12)" }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/save-the-date.jpeg"
-                  alt={`Illustration of ${inv.bride} and ${inv.groom}`}
-                  className="h-full w-full object-cover"
-                  style={{ borderRadius: "194px 194px 11px 11px" }}
-                />
-              </div>
               <div className="text-[0.9rem] uppercase tracking-[0.4em]" style={{ fontFamily: F.sans, opacity: 0.9 }}>
                 Save the date for our reception
               </div>
