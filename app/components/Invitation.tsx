@@ -8,14 +8,16 @@ import Countdown from "./Countdown";
 import Curtain from "./Curtain";
 import Rsvp from "./Rsvp";
 import SaveTheDate from "./SaveTheDate";
+import Wishes from "./Wishes";
 import { archCard, DiamondDivider, Photo, Reveal, RingsIcon, SectionTitle } from "./ui";
 
 const NAV = [
   { id: "hero", label: "Home" },
   { id: "story", label: "Our Story" },
   { id: "events", label: "Details" },
-  { id: "rsvp", label: "RSVP" },
   { id: "venue", label: "Location" },
+  { id: "rsvp", label: "RSVP" },
+  { id: "wishes", label: "Wishes" },
 ];
 
 // [left %, size px, fall s, delay s, sway s, colour, opacity]
@@ -47,7 +49,7 @@ function Initials({ amp }: { amp: string }) {
   );
 }
 
-export default function Invitation() {
+export default function Invitation({ guest }: { guest?: string }) {
   const [opened, setOpened] = useState(false);
   const [active, setActive] = useState("hero");
   const audio = useRef<HTMLAudioElement>(null);
@@ -93,8 +95,11 @@ export default function Invitation() {
         isolation: "isolate",
       }}
     >
-      <audio ref={audio} src="/eucalyptus-seal/music.mp3" loop preload="auto" />
-      <Curtain open={opened} onOpen={open} />
+      <audio ref={audio} src="/song.mp3" loop preload="auto" />
+      <h1 className="sr-only">
+        {inv.bride} &amp; {inv.groom} wedding invitation
+      </h1>
+      <Curtain open={opened} onOpen={open} guest={guest} />
 
       {/* backdrops */}
       <div
@@ -191,9 +196,15 @@ export default function Invitation() {
                   {inv.groom}
                 </span>
               </h2>
-              <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
-                request the honour of your presence at the celebration of their marriage
-              </p>
+              {guest ? (
+                <p className="max-w-[30ch] text-xl italic leading-relaxed" style={{ color: C.ink, textWrap: "balance", overflowWrap: "anywhere" }}>
+                  We cordially invite <span className="inline-block max-w-full" style={{ color: C.green, fontWeight: 600 }}>{guest}</span> to celebrate our special day with us.
+                </p>
+              ) : (
+                <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
+                  request the honour of your presence at the celebration of their marriage
+                </p>
+              )}
               <DiamondDivider />
               <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green }}>
                 {inv.dateLong}
@@ -373,6 +384,10 @@ export default function Invitation() {
 
       <div className="relative" style={{ zIndex: 2 }}>
         <Rsvp />
+      </div>
+
+      <div className="relative" style={{ zIndex: 2 }}>
+        <Wishes />
       </div>
 
       {/* footer */}

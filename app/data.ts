@@ -25,9 +25,10 @@ export const F = {
 };
 
 export const invitation = {
-  bride: "Nethmi",
-  groom: "Kavindu",
-  initials: ["N", "K"] as const,
+  bride: "Mishma",
+  groom: "Joel",
+  initials: ["M", "J"] as const,
+  // TODO: every date, time, venue and dress code detail below is still the template's sample text.
   // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
   weddingStart: "2027-12-12T09:45:00+05:30",
   weddingEnd: "2027-12-12T23:30:00+05:30",
@@ -37,7 +38,7 @@ export const invitation = {
   maxGuests: 4,
 
   // Photos (set to null to show the "Your photo" placeholder)
-  heroPhoto: "/photos/hero.webp" as string | null,
+  heroPhoto: "/a.jpeg" as string | null,
   storyPhoto: "/photos/story.webp" as string | null,
 
 

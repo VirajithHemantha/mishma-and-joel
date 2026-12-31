@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Send } from "lucide-react";
 import { useState } from "react";
 import { C, F, invitation as inv } from "../data";
+import { SUBMIT_ERROR, submitEntry } from "../submit";
 import { Reveal } from "./ui";
 
 const label = "text-[0.68rem] uppercase tracking-[0.18em]";
@@ -14,14 +15,19 @@ export default function Rsvp() {
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guests, setGuests] = useState(1);
   const [error, setError] = useState("");
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     if (attending === null) return setError("Please let us know if you can attend.");
     setError("");
-    // TODO: send { name, attending, guests } to your backend here
-    setSent(true);
+    setSending(true);
+    const ok = await submitEntry({ type: "rsvp", name, attending, guests });
+    setSending(false);
+    if (ok) setSent(true);
+    else setError(SUBMIT_ERROR);
   };
 
   return (
@@ -67,6 +73,7 @@ export default function Rsvp() {
                     id="lv-name"
                     type="text"
                     required
+                    maxLength={120}
                     placeholder="Your name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -132,11 +139,12 @@ export default function Rsvp() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                  disabled={sending}
+                  className="disabled:opacity-60 inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
                   style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(47,65,55,0.55)" }}
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden />
-                  Send our RSVP
+                  {sending ? "Sending…" : "Send our RSVP"}
                 </button>
               </motion.div>
             )}
