@@ -279,6 +279,14 @@ export default function Invitation({ guest }: { guest?: string }) {
             ))}
           </div>
           <SaveTheDate />
+          <Reveal
+            id="couple-photo"
+            className="group relative mx-auto mt-14 w-[min(88%,420px)] overflow-hidden"
+            style={{ aspectRatio: "4 / 5", borderRadius: "260px 260px 18px 18px", border: "1px solid rgba(199, 162, 75, 0.4)", boxShadow: "0 30px 60px -34px rgba(70,40,30,0.45)", background: C.card }}
+          >
+            <Photo src="/x.jpeg" alt={`${inv.bride} and ${inv.groom}`} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-2.5" style={{ borderRadius: "248px 248px 12px 12px", border: "1px solid rgba(199, 162, 75, 0.45)" }} />
+          </Reveal>
         </section>
       </div>
 
