@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Shirt, Utensils } from "lucide-react";
+import { MapPin, Utensils } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 import Countdown from "./Countdown";
@@ -36,7 +36,7 @@ const PETALS: [number, number, number, number, number, string, number][] = [
   [96, 10, 18, 10, 5, "#E2E9DF", 0.4],
 ];
 
-const mapQuery = encodeURIComponent(`${inv.venue.name}, ${inv.venue.address}`);
+const mapQuery = (ev: { venue: string; address: string }) => encodeURIComponent(`${ev.venue}, ${ev.address}`);
 const ease = [0.22, 1, 0.36, 1] as const;
 
 function Initials({ amp }: { amp: string }) {
@@ -46,6 +46,14 @@ function Initials({ amp }: { amp: string }) {
       <span style={{ fontFamily: F.script, color: amp, fontSize: "1.1em", margin: "0 0.08em" }}>&amp;</span>
       {inv.initials[1]}
     </>
+  );
+}
+
+function LastName({ children }: { children: string }) {
+  return (
+    <span className="mt-1 block" style={{ fontSize: "0.5em", letterSpacing: "0.16em" }}>
+      {children}
+    </span>
   );
 }
 
@@ -61,12 +69,12 @@ export default function Invitation({ guest }: { guest?: string }) {
 
     // highlight the nav link for the section in view
   useEffect(() => {
-    const ids = [...NAV.map((n) => n.id), "dresscode", "countdown"];
+    const ids = [...NAV.map((n) => n.id), "countdown"];
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (!e.isIntersecting) return;
-          const id = e.target.id === "dresscode" ? "events" : e.target.id === "countdown" ? "hero" : e.target.id;
+          const id = e.target.id === "countdown" ? "hero" : e.target.id;
           setActive(id);
         });
       },
@@ -182,32 +190,44 @@ export default function Invitation({ guest }: { guest?: string }) {
               animate={opened ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 1, delay: 0.9, ease }}
             >
-              <span className="text-[0.72rem] font-medium uppercase tracking-[0.34em]" style={{ fontFamily: F.sans, color: C.gold }}>
-                Together with their families
-              </span>
+              <p className="max-w-[34ch] text-base italic leading-snug" style={{ color: C.ink, textWrap: "balance" }}>
+                &ldquo;{inv.verse.text}&rdquo;
+                <span className="mt-1.5 block text-[0.72rem] font-medium uppercase not-italic tracking-[0.24em]" style={{ fontFamily: F.sans, color: "#A8842F" }}>
+                  {inv.verse.ref}
+                </span>
+              </p>
+              <p className="text-lg leading-snug" style={{ fontFamily: F.marcellus, color: C.green }}>
+                {inv.parents[0]}
+                <span className="my-0.5 block text-base italic" style={{ fontFamily: F.body, color: C.ink }}>
+                  together with
+                </span>
+                {inv.parents[1]}
+              </p>
+              <p className="max-w-[32ch] text-sm uppercase leading-[1.75] tracking-[0.12em]" style={{ color: C.ink, textWrap: "balance" }}>
+                request the pleasure of your company at the holy matrimony of their children
+              </p>
               <h2 className="my-1" style={{ fontFamily: F.deco, color: C.green, lineHeight: 1 }}>
                 <span className="block uppercase tracking-[0.04em]" style={{ fontSize: "clamp(2.6rem, 7vw, 4.6rem)" }}>
                   {inv.bride}
+                  <LastName>{inv.brideLast}</LastName>
                 </span>
                 <span className="my-1 block" style={{ fontFamily: F.script, color: C.sage, fontSize: "clamp(1.8rem, 4vw, 2.6rem)", textTransform: "none" }}>
                   and
                 </span>
                 <span className="block uppercase tracking-[0.04em]" style={{ fontSize: "clamp(2.6rem, 7vw, 4.6rem)" }}>
                   {inv.groom}
+                  <LastName>{inv.groomLast}</LastName>
                 </span>
               </h2>
-              {guest ? (
+              {guest && (
                 <p className="max-w-[30ch] text-xl italic leading-relaxed" style={{ color: C.ink, textWrap: "balance", overflowWrap: "anywhere" }}>
                   We cordially invite <span className="inline-block max-w-full" style={{ color: C.green, fontWeight: 600 }}>{guest}</span> to celebrate our special day with us.
                 </p>
-              ) : (
-                <p className="max-w-[30ch] text-sm uppercase leading-[1.85] tracking-[0.15em] sm:text-[0.95rem]" style={{ color: C.ink, textWrap: "balance" }}>
-                  request the honour of your presence at the celebration of their marriage
-                </p>
               )}
               <DiamondDivider />
-              <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green }}>
+              <p className="text-[0.95rem] uppercase tracking-[0.2em]" style={{ fontFamily: F.sans, color: C.green, textWrap: "balance" }}>
                 {inv.dateLong}
+                <span className="block">at {inv.events[0].time}</span>
               </p>
             </motion.div>
 
@@ -257,7 +277,7 @@ export default function Invitation({ guest }: { guest?: string }) {
       {/* events */}
       <div className="relative" style={{ zIndex: 2 }}>
         <section id="events" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
-          <SectionTitle eyebrow={inv.dateLong} first="THE" accent="DETAILS" />
+          <SectionTitle eyebrow="Ceremony & Reception" first="THE" accent="DETAILS" />
           <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-5 sm:gap-8">
             {inv.events.map((ev, i) => (
               <Reveal
@@ -275,13 +295,15 @@ export default function Invitation({ guest }: { guest?: string }) {
                 </span>
                 <h3 style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.05rem,2.7vw,1.35rem)", lineHeight: 1.25, letterSpacing: "0.08em" }}>{ev.title}</h3>
                 <div className="tracking-[0.06em]" style={{ fontFamily: F.marcellus, color: C.ink, fontSize: "clamp(0.95rem,2.4vw,1.1rem)" }}>
+                  {ev.date}
+                  <br />
                   {ev.time}
                 </div>
                 <span className="my-1.5 h-px w-10" style={{ background: C.goldLight }} aria-hidden="true" />
                 <p className="text-[0.96rem]" style={{ color: C.muted }}>
-                  {ev.place}
+                  <span style={{ color: C.ink, fontWeight: 600 }}>{ev.venue}</span>
                   <br />
-                  {ev.detail}
+                  {ev.address}
                 </p>
               </Reveal>
             ))}
@@ -290,95 +312,52 @@ export default function Invitation({ guest }: { guest?: string }) {
         </section>
       </div>
 
-      {/* dress code */}
-      <div className="relative" style={{ zIndex: 2 }}>
-        <section id="dresscode" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
-          <SectionTitle eyebrow="What to wear" first="DRESS" accent="CODE" />
-          <Reveal
-            className="mx-auto flex max-w-xl flex-col items-center gap-3 px-8 pb-10 text-center sm:px-12"
-            style={{ ...archCard, paddingTop: "clamp(54px,6vw,78px)" }}
-          >
-            <span className="mb-1 grid h-16 w-16 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, background: C.bg, color: C.green }}>
-              <Shirt className="h-7 w-7" strokeWidth={1.3} aria-hidden />
-            </span>
-            <h3
-              className="whitespace-pre-line"
-              style={{ fontFamily: F.marcellus, color: C.green, fontSize: "clamp(1.1rem,2.9vw,1.45rem)", lineHeight: 1.3, letterSpacing: "0.08em", textTransform: "uppercase" }}
-            >
-              {inv.dressCode.title}
-            </h3>
-            <span className="my-1 h-px w-10" style={{ background: C.goldLight }} aria-hidden="true" />
-            <p className="max-w-[40ch] whitespace-pre-line text-[0.98rem] leading-[1.7]" style={{ color: C.muted }}>
-              {inv.dressCode.text}
-            </p>
-            <ul className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-4" aria-label="Colour palette for guests">
-              {inv.dressCode.palette.map((c, i) => (
-                <motion.li key={c} initial={{ opacity: 0, scale: 0.6 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 + i * 0.08 }}>
-                  <span
-                    className="block rounded-full"
-                    role="img"
-                    aria-label={c}
-                    style={{
-                      width: "clamp(30px, 10.5vw, 48px)",
-                      height: "clamp(30px, 10.5vw, 48px)",
-                      background: c,
-                      border: "1px solid rgba(199, 162, 75, 0.4)",
-                      boxShadow: "0 8px 16px -10px rgba(70,40,30,0.5), inset 0 1px 0 rgba(255,255,255,0.4)",
-                    }}
-                  />
-                </motion.li>
-              ))}
-            </ul>
-          </Reveal>
-        </section>
-      </div>
-
       {/* venue */}
       <div className="relative" style={{ zIndex: 2 }}>
         <section id="venue" className="mx-auto max-w-6xl px-6 py-16 sm:px-7 sm:py-24">
           <SectionTitle eyebrow="How to find us" first="THE" accent="LOCATION" />
-          <Reveal className="grid items-stretch gap-5 sm:gap-8 md:grid-cols-[0.85fr_1.15fr]">
-            <div className="flex flex-col justify-center">
-              <div
-                className="flex flex-col items-center gap-3 px-8 py-9 text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left"
-                style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.3)", borderRadius: "90px 90px 18px 18px", boxShadow: "0 16px 36px -26px rgba(70,40,30,0.4)" }}
-              >
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, color: C.green }}>
-                  <MapPin className="h-7 w-7" strokeWidth={1.3} aria-hidden />
-                </span>
-                <div className="flex flex-col gap-1">
-                  <span style={{ fontFamily: F.script, color: C.sage, fontSize: "1.5rem", lineHeight: 0.9 }}>Venue</span>
-                  <h3 className="uppercase tracking-[0.08em]" style={{ fontFamily: F.marcellus, color: C.green, fontSize: "1.15rem" }}>
-                    {inv.venue.name}
-                  </h3>
-                  <p className="text-[0.96rem]" style={{ color: C.muted }}>
-                    {inv.venue.address}
-                  </p>
+          <div className="grid gap-12 md:grid-cols-2 md:gap-8">
+            {inv.events.map((ev) => (
+              <Reveal key={ev.title} className="flex min-w-0 flex-col gap-4">
+                <div
+                  className="flex flex-col items-center gap-3 px-6 py-9 text-center md:min-h-[270px]"
+                  style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.3)", borderRadius: "90px 90px 18px 18px", boxShadow: "0 16px 36px -26px rgba(70,40,30,0.4)" }}
+                >
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full" style={{ border: `1px solid ${C.goldLight}`, color: C.green }}>
+                    <MapPin className="h-7 w-7" strokeWidth={1.3} aria-hidden />
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    <span style={{ fontFamily: F.script, color: C.sage, fontSize: "1.5rem", lineHeight: 0.9 }}>{ev.icon === "rings" ? "Ceremony" : "Reception"}</span>
+                    <h3 className="uppercase tracking-[0.08em]" style={{ fontFamily: F.marcellus, color: C.green, fontSize: "1.15rem" }}>
+                      {ev.venue}
+                    </h3>
+                    <p className="text-[0.96rem]" style={{ color: C.muted }}>
+                      {ev.address}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </div>
-            <div className="flex flex-col gap-4">
-              <div className="relative min-h-[300px] flex-1 overflow-hidden" style={{ borderRadius: 18, border: "1px solid rgba(199, 162, 75, 0.35)", boxShadow: "0 30px 60px -34px rgba(70,40,30,0.45)" }}>
-                <iframe
-                  title={`Map of ${inv.venue.name}`}
-                  src={`https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="absolute inset-0 h-full w-full border-0"
-                  style={{ filter: "grayscale(0.2) saturate(0.9)" }}
-                />
-              </div>
-              <a
-                href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
-                style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 26px -14px rgba(47,65,55,0.7)" }}
-              >
-                <MapPin className="h-4 w-4" strokeWidth={1.6} aria-hidden /> Open in Maps
-              </a>
-            </div>
-          </Reveal>
+                <div className="relative h-[300px] overflow-hidden" style={{ borderRadius: 18, border: "1px solid rgba(199, 162, 75, 0.35)", boxShadow: "0 30px 60px -34px rgba(70,40,30,0.45)" }}>
+                  <iframe
+                    title={`Map of ${ev.venue}`}
+                    src={`https://maps.google.com/maps?q=${mapQuery(ev)}&z=14&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0"
+                    style={{ filter: "grayscale(0.2) saturate(0.9)" }}
+                  />
+                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${mapQuery(ev)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 self-center rounded-full px-7 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
+                  style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 26px -14px rgba(47,65,55,0.7)" }}
+                >
+                  <MapPin className="h-4 w-4" strokeWidth={1.6} aria-hidden /> Open in Maps
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </section>
       </div>
 

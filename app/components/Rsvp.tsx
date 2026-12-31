@@ -150,6 +150,17 @@ export default function Rsvp() {
             )}
           </AnimatePresence>
         </form>
+
+        <p className="mt-9 text-[0.7rem] uppercase tracking-[0.26em]" style={{ fontFamily: F.sans, color: "#A8842F" }}>
+          Or call us
+        </p>
+        <div className="mt-3 flex flex-wrap justify-center gap-x-10 gap-y-3 text-lg">
+          {inv.contacts.map((c) => (
+            <a key={c.phone} href={`tel:+94${c.phone.replace(/\D/g, "").slice(1)}`} style={{ color: C.green }}>
+              {c.name}: <span className="whitespace-nowrap font-semibold">{c.phone}</span>
+            </a>
+          ))}
+        </div>
       </Reveal>
     </section>
   );

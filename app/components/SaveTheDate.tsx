@@ -5,43 +5,50 @@ import { ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { C, F, invitation as inv } from "../data";
 
-const title = `${inv.bride} & ${inv.groom}'s Wedding`;
-const details = inv.events.map((e) => `${e.title} — ${e.time}, ${e.place}`).join("\n");
-const location = `${inv.venue.name}, ${inv.venue.address}`;
+type WeddingEvent = (typeof inv.events)[number];
+
+const EVENT_NAMES: Record<string, string> = { rings: "Ceremony", utensils: "Reception" };
+const eventName = (ev: WeddingEvent) => EVENT_NAMES[ev.icon];
+const titleOf = (ev: WeddingEvent) => `${inv.bride} & ${inv.groom}'s Wedding ${eventName(ev)}`;
+const detailsOf = (ev: WeddingEvent) => `${ev.date}, ${ev.time}`;
+const locationOf = (ev: WeddingEvent) => `${ev.venue}, ${ev.address}`;
 
 const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
-function googleUrl() {
-  const p = new URLSearchParams({ action: "TEMPLATE", text: title, dates: `${utc(inv.weddingStart)}/${utc(inv.weddingEnd)}`, details, location });
+function googleUrl(ev: WeddingEvent) {
+  const p = new URLSearchParams({ action: "TEMPLATE", text: titleOf(ev), dates: `${utc(ev.start)}/${utc(ev.end)}`, details: detailsOf(ev), location: locationOf(ev) });
   return `https://calendar.google.com/calendar/render?${p}`;
 }
-function outlookUrl() {
+function outlookUrl(ev: WeddingEvent) {
   const p = new URLSearchParams({
     path: "/calendar/action/compose",
     rru: "addevent",
-    subject: title,
-    startdt: new Date(inv.weddingStart).toISOString(),
-    enddt: new Date(inv.weddingEnd).toISOString(),
-    body: details,
-    location,
+    subject: titleOf(ev),
+    startdt: new Date(ev.start).toISOString(),
+    enddt: new Date(ev.end).toISOString(),
+    body: detailsOf(ev),
+    location: locationOf(ev),
   });
   return `https://outlook.live.com/calendar/0/deeplink/compose?${p}`;
 }
+/** One file holding both the ceremony and the reception. */
 function downloadIcs() {
   const esc = (s: string) => s.replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Wedding Invitation//EN",
-    "BEGIN:VEVENT",
-    `UID:${Date.now()}@wedding-invitation`,
-    `DTSTAMP:${utc(new Date().toISOString())}`,
-    `DTSTART:${utc(inv.weddingStart)}`,
-    `DTEND:${utc(inv.weddingEnd)}`,
-    `SUMMARY:${esc(title)}`,
-    `DESCRIPTION:${esc(details)}`,
-    `LOCATION:${esc(location)}`,
-    "END:VEVENT",
+    ...inv.events.flatMap((ev) => [
+      "BEGIN:VEVENT",
+      `UID:${utc(ev.start)}@wedding-invitation`,
+      `DTSTAMP:${utc(new Date().toISOString())}`,
+      `DTSTART:${utc(ev.start)}`,
+      `DTEND:${utc(ev.end)}`,
+      `SUMMARY:${esc(titleOf(ev))}`,
+      `DESCRIPTION:${esc(detailsOf(ev))}`,
+      `LOCATION:${esc(locationOf(ev))}`,
+      "END:VEVENT",
+    ]),
     "END:VCALENDAR",
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
@@ -76,9 +83,9 @@ export default function SaveTheDate() {
   };
 
   const options = [
-    { label: "Google Calendar", run: () => window.open(googleUrl(), "_blank", "noopener") },
+    ...inv.events.map((ev) => ({ label: `Google Calendar: ${eventName(ev)}`, run: () => void window.open(googleUrl(ev), "_blank", "noopener") })),
     { label: "Apple Calendar", run: () => (downloadIcs(), flash("Calendar file downloaded")) },
-    { label: "Outlook", run: () => window.open(outlookUrl(), "_blank", "noopener") },
+    ...inv.events.map((ev) => ({ label: `Outlook: ${eventName(ev)}`, run: () => void window.open(outlookUrl(ev), "_blank", "noopener") })),
     { label: "Download .ics", run: () => (downloadIcs(), flash("Calendar file downloaded")) },
   ];
 
@@ -103,7 +110,7 @@ export default function SaveTheDate() {
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-lg leading-tight" style={{ fontFamily: F.marcellus, color: C.green }}>
-                Save Our Date
+                Save Our Dates
               </span>
               <motion.span
                 className="mt-0.5 block text-xs"
@@ -113,7 +120,7 @@ export default function SaveTheDate() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
               >
-                Add the wedding to your calendar
+                Add the ceremony and reception to your calendar
               </motion.span>
             </span>
             <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "rgba(74, 97, 81, 0.06)" }} aria-hidden="true">

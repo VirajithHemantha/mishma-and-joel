@@ -83,16 +83,16 @@ export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen
                 style={{
                   fontFamily: F.deco,
                   color: C.green,
-                  fontSize: "clamp(2rem,7vw,2.9rem)",
+                  fontSize: "clamp(1.5rem,6.4vw,2.2rem)",
                   letterSpacing: "0.06em",
                   textShadow: shadow,
                 }}
               >
-                <span className="block">{inv.bride}</span>
+                <span className="block">{inv.bride} {inv.brideLast}</span>
                 <span className="my-0.5 block" style={{ fontFamily: F.script, color: C.gold, textTransform: "none", fontSize: "0.72em", lineHeight: 1 }}>
                   &amp;
                 </span>
-                <span className="block">{inv.groom}</span>
+                <span className="block">{inv.groom} {inv.groomLast}</span>
               </h2>
               <p
                 className={`mb-8 italic ${guest ? "text-lg leading-snug" : "text-sm"}`}
@@ -103,7 +103,7 @@ export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen
                     We cordially invite <span className="inline-block max-w-full" style={{ color: C.green, fontWeight: 600 }}>{guest}</span> to celebrate our special day with us.
                   </>
                 ) : (
-                  "Request the honour of your presence"
+                  "Request the pleasure of your company"
                 )}
               </p>
               <motion.button

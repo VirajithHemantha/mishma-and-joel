@@ -26,36 +26,49 @@ export const F = {
 
 export const invitation = {
   bride: "Mishma",
+  brideLast: "Jerushi",
   groom: "Joel",
+  groomLast: "Raj",
   initials: ["M", "J"] as const,
-  // TODO: every date, time, venue and dress code detail below is still the template's sample text.
-  // ISO date-time with Sri Lanka offset — drives the countdown & calendar links
-  weddingStart: "2027-12-12T09:45:00+05:30",
-  weddingEnd: "2027-12-12T23:30:00+05:30",
-  dateLong: "Sunday, December 12, 2027",
-  dateShort: "12 . 12 . 27",
-  rsvpBy: "Kindly respond by the 15th of November 2027",
+  parents: ["Mr. & Mrs. Balaraman", "Mr. & Mrs. Walter Jayaseelan"],
+  verse: { text: "What therefore God has joined together, let no man separate", ref: "Mark 10:9" },
+
+  // ISO date-time with Sri Lanka offset: drives the countdown
+  weddingStart: "2027-01-27T17:00:00+05:30",
+  dateLong: "Wednesday, 27th January 2027",
+  dateShort: "27 . 01 . 27",
+  rsvpBy: "RSVP by 15th January 2027",
+  contacts: [
+    { name: "Joel Raj", phone: "075-1773179" },
+    { name: "Mishma", phone: "076-5285896" },
+  ],
   maxGuests: 4,
 
   // Photos (set to null to show the "Your photo" placeholder)
-  heroPhoto: "/a.jpeg" as string | null,
+  heroPhoto: "/b.jpeg" as string | null,
   storyPhoto: "/photos/story.webp" as string | null,
 
-
+  // `end` is only used for calendar entries; the invitation does not state finishing times
   events: [
-    { icon: "rings", title: "PORUWA CEREMONY", time: "9:45 AM", place: "Jetwing Lighthouse, Galle", detail: "Traditional Poruwa ceremony on the Ocean Lawn" },
-    { icon: "utensils", title: "RECEPTION", time: "6:30 PM", place: "Jetwing Lighthouse, Galle", detail: "Dinner, music and dancing in the Ballroom" },
+    {
+      icon: "rings",
+      title: "HOLY MATRIMONY",
+      date: "Wednesday, 27th January 2027",
+      time: "5.00 PM",
+      start: "2027-01-27T17:00:00+05:30",
+      end: "2027-01-27T19:00:00+05:30",
+      venue: "Jesus Lives Evangelical International Ministry",
+      address: "No. 401, Aluthmawatha Road, Colombo 15",
+    },
+    {
+      icon: "utensils",
+      title: "RECEPTION",
+      date: "Saturday, 30th January 2027",
+      time: "From 7.00 PM onwards",
+      start: "2027-01-30T19:00:00+05:30",
+      end: "2027-01-30T23:00:00+05:30",
+      venue: "Clover Banquets & Resorts",
+      address: "No. 322/5, Gonawala, Biyagama Road, Kelaniya",
+    },
   ],
-
-  dressCode: {
-    title: "Formal / Traditional",
-    text: "Sarees, osariyas and suits in soft sage, olive green, ivory or gold would be lovely.",
-    palette: ["#4A6151", "#8FA58B", "#F8F3EA", "#D8BE84", "#C7A24B"],
-  },
-
-  venue: {
-    name: "Jetwing Lighthouse",
-    address: "Dadella, Galle 80000, Sri Lanka",
-  },
-
 };
