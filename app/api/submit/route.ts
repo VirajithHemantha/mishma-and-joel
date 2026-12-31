@@ -1,18 +1,13 @@
 import { invitation } from "../../data";
 
 // Forwards RSVPs and wishes to the Google Apps Script web app, which writes them to the spreadsheet.
-// Paste the web app URL (ends in /exec) here after deploying google-apps-script/Code.gs.
-const SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL || "";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdP884wLN9zE-35Efd6VuyKlEQm_F7H1yOHdGcQnIY8PuA4UYmn6L8Cl4oipSXELoX/exec";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
 
 export async function POST(req: Request) {
-  if (!SCRIPT_URL) {
-    console.error("SCRIPT_URL is not set, so RSVPs and wishes cannot be saved.");
-    return fail(503, "Not connected yet");
-  }
   const body = await req.json().catch(() => null);
   const name = text(body?.name, 120);
   if (!name) return fail(400, "Name is required");
