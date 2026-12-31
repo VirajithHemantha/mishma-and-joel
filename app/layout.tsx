@@ -19,11 +19,11 @@ const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--fo
 
 export const metadata: Metadata = {
   title: `${invitation.bride} & ${invitation.groom} — Wedding Invitation`,
-  description: `Join us for the wedding of ${invitation.bride} & ${invitation.groom} on ${invitation.dateLong}.`,
+  description: `Join us for the wedding reception of ${invitation.bride} & ${invitation.groom} on ${invitation.reception.date}.`,
   openGraph: { images: ["/og.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#4A6151" };
+export const viewport: Viewport = { themeColor: "#E8D3A4" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const fonts = [cinzel, mea, montserrat, cormorant, playfair, marcellus].map((f) => f.variable).join(" ");

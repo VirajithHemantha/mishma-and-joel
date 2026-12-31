@@ -35,7 +35,7 @@ export default function Wishes() {
           {status === "sent" ? (
             <div className="flex flex-col items-center gap-3 py-6 text-center" role="status">
               <Heart className="h-9 w-9 fill-current" style={{ color: C.gold }} aria-hidden />
-              <p style={{ fontFamily: F.script, color: C.green, fontSize: "2.2rem", lineHeight: 1 }}>Thank you</p>
+              <p style={{ fontFamily: F.script, color: C.bronze, fontSize: "2.2rem", lineHeight: 1 }}>Thank you</p>
               <p style={{ color: C.muted }}>
                 Your wishes have been sent to {inv.bride} &amp; {inv.groom}.
               </p>
@@ -72,7 +72,7 @@ export default function Wishes() {
                 type="submit"
                 disabled={status === "sending"}
                 className="inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95 disabled:opacity-60"
-                style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(47,65,55,0.55)" }}
+                style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#94732A,#6E5219)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(110,82,25,0.55)" }}
               >
                 <Send className="h-3.5 w-3.5" aria-hidden />
                 {status === "sending" ? "Sending…" : "Send our wishes"}

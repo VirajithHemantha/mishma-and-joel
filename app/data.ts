@@ -2,15 +2,13 @@
 
 export const C = {
   bg: "#FBF8F1",
-  ink: "#3A4039",
-  green: "#4A6151",
-  greenDark: "#2F4137",
-  greenMid: "#587261",
-  greenDeep: "#3E5341",
-  sage: "#8FA58B",
+  ink: "#463C2C",
+  bronze: "#7A5A1E",
+  bronzeDark: "#5C4213",
+  champagne: "#B8934A",
   gold: "#C7A24B",
   goldLight: "#D8BE84",
-  muted: "#79817A",
+  muted: "#7D7363",
   card: "#FFFDF8",
   cream: "#F6EFDD",
 };
@@ -24,19 +22,18 @@ export const F = {
   marcellus: 'var(--font-marcellus), "Marcellus", serif',
 };
 
-export const invitation = {
+const details = {
   bride: "Mishma",
-  brideLast: "Jerushi",
   groom: "Joel",
-  groomLast: "Raj",
   initials: ["M", "J"] as const,
   parents: ["Mr. & Mrs. Balaraman", "Mr. & Mrs. Walter Jayaseelan"],
   verse: { text: "What therefore God has joined together, let no man separate", ref: "Mark 10:9" },
 
   // ISO date-time with Sri Lanka offset: drives the countdown
   weddingStart: "2027-01-27T17:00:00+05:30",
+  // the countdown runs to the ceremony; dateShort is the reception date in the save-the-date panel
   dateLong: "Wednesday, 27th January 2027",
-  dateShort: "27 . 01 . 27",
+  dateShort: "30 . 01 . 27",
   rsvpBy: "RSVP by 15th January 2027",
   contacts: [
     { name: "Joel Raj", phone: "075-1773179" },
@@ -46,7 +43,6 @@ export const invitation = {
 
   // Photos (set to null to show the "Your photo" placeholder)
   heroPhoto: "/b.jpeg" as string | null,
-  storyPhoto: "/photos/story.webp" as string | null,
 
   // `end` is only used for calendar entries; the invitation does not state finishing times
   events: [
@@ -59,6 +55,7 @@ export const invitation = {
       end: "2027-01-27T19:00:00+05:30",
       venue: "Jesus Lives Evangelical International Ministry",
       address: "No. 401, Aluthmawatha Road, Colombo 15",
+      showMap: false,
     },
     {
       icon: "utensils",
@@ -69,6 +66,10 @@ export const invitation = {
       end: "2027-01-30T23:00:00+05:30",
       venue: "Clover Banquets & Resorts",
       address: "No. 322/5, Gonawala, Biyagama Road, Kelaniya",
+      showMap: true,
     },
   ],
 };
+
+// guests are mainly invited to the reception, so it is featured across the invitation
+export const invitation = { ...details, reception: details.events[1] };

@@ -94,7 +94,7 @@ export default function SaveTheDate() {
       <div className="relative" ref={ref}>
         <div
           className="overflow-hidden rounded-2xl"
-          style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.4)", boxShadow: "0 18px 38px -28px rgba(74, 97, 81, 0.35)" }}
+          style={{ background: C.card, border: "1px solid rgba(199, 162, 75, 0.4)", boxShadow: "0 18px 38px -28px rgba(150, 118, 50, 0.35)" }}
         >
           <button
             type="button"
@@ -105,11 +105,11 @@ export default function SaveTheDate() {
             className="flex w-full items-center gap-4 px-4 py-4 text-left transition-colors hover:bg-white/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 sm:px-5"
             style={{ ["--tw-ring-color" as string]: "rgba(199, 162, 75, 0.6)" }}
           >
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "linear-gradient(135deg, #4A6151, #3E5341)", color: C.cream }}>
+            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" style={{ background: "linear-gradient(135deg, #94732A, #6E5219)", color: C.cream }}>
               <CalendarHeart />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-lg leading-tight" style={{ fontFamily: F.marcellus, color: C.green }}>
+              <span className="block text-lg leading-tight" style={{ fontFamily: F.marcellus, color: C.bronze }}>
                 Save Our Dates
               </span>
               <motion.span
@@ -123,8 +123,8 @@ export default function SaveTheDate() {
                 Add the ceremony and reception to your calendar
               </motion.span>
             </span>
-            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "rgba(74, 97, 81, 0.06)" }} aria-hidden="true">
-              <ChevronDown className="h-4 w-4 transition-transform duration-200" style={{ color: C.green, transform: open ? "rotate(180deg)" : "none" }} />
+            <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "rgba(150, 118, 50, 0.06)" }} aria-hidden="true">
+              <ChevronDown className="h-4 w-4 transition-transform duration-200" style={{ color: C.bronze, transform: open ? "rotate(180deg)" : "none" }} />
             </span>
           </button>
 
@@ -150,7 +150,7 @@ export default function SaveTheDate() {
                         setOpen(false);
                       }}
                       className="w-full px-5 py-3 text-left text-[0.95rem] transition-colors hover:bg-[#FBF8F1]"
-                      style={{ fontFamily: F.marcellus, color: C.green }}
+                      style={{ fontFamily: F.marcellus, color: C.bronze }}
                     >
                       {o.label}
                     </button>
@@ -169,7 +169,7 @@ export default function SaveTheDate() {
                 animate={{ opacity: 1, y: -8 }}
                 exit={{ opacity: 0 }}
                 className="rounded-full px-4 py-1.5 text-xs"
-                style={{ fontFamily: F.sans, background: C.green, color: C.cream }}
+                style={{ fontFamily: F.sans, background: C.bronze, color: C.cream }}
               >
                 {toast}
               </motion.span>

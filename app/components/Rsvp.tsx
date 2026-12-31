@@ -38,7 +38,7 @@ export default function Rsvp() {
         </span>
         <h2
           className="mb-4 leading-tight"
-          style={{ fontFamily: F.deco, color: C.green, fontWeight: 600, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
+          style={{ fontFamily: F.deco, color: C.bronze, fontWeight: 600, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
         >
           WILL YOU <span style={{ color: C.gold }}>JOIN US</span>
         </h2>
@@ -58,7 +58,7 @@ export default function Rsvp() {
             {sent ? (
               <motion.div key="done" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-3 py-6 text-center">
                 <Heart className="h-9 w-9 fill-current" style={{ color: C.gold }} aria-hidden />
-                <p style={{ fontFamily: F.script, color: C.green, fontSize: "2.2rem", lineHeight: 1 }}>Thank you{name ? `, ${name.split(" ")[0]}` : ""}</p>
+                <p style={{ fontFamily: F.script, color: C.bronze, fontSize: "2.2rem", lineHeight: 1 }}>Thank you{name ? `, ${name.split(" ")[0]}` : ""}</p>
                 <p style={{ color: C.muted }}>
                   {attending ? `We can't wait to celebrate with you${guests > 1 ? ` and your party of ${guests}` : ""}!` : "You will be missed — thank you for letting us know."}
                 </p>
@@ -101,8 +101,8 @@ export default function Rsvp() {
                           className="flex-1 px-3 py-3.5 text-center transition-colors"
                           style={{
                             borderRadius: 10,
-                            border: on ? `1px solid ${C.green}` : border,
-                            background: on ? C.green : "transparent",
+                            border: on ? `1px solid ${C.bronze}` : border,
+                            background: on ? C.bronze : "transparent",
                             color: on ? C.cream : C.muted,
                             fontFamily: F.body,
                           }}
@@ -122,7 +122,7 @@ export default function Rsvp() {
                     <CountBtn label="Decrease guest count" onClick={() => setGuests((g) => Math.max(1, g - 1))} disabled={guests <= 1}>
                       -
                     </CountBtn>
-                    <span className="leading-none" style={{ fontFamily: F.serif, color: C.green, fontSize: "2.6rem", minWidth: "3rem", textAlign: "center" }}>
+                    <span className="leading-none" style={{ fontFamily: F.serif, color: C.bronze, fontSize: "2.6rem", minWidth: "3rem", textAlign: "center" }}>
                       {guests}
                     </span>
                     <CountBtn label="Increase guest count" onClick={() => setGuests((g) => Math.min(inv.maxGuests, g + 1))} disabled={guests >= inv.maxGuests}>
@@ -141,7 +141,7 @@ export default function Rsvp() {
                   type="submit"
                   disabled={sending}
                   className="disabled:opacity-60 inline-flex w-full items-center justify-center gap-2.5 rounded-full py-4 text-[0.8rem] font-semibold uppercase tracking-[0.22em] transition-transform duration-200 hover:-translate-y-0.5 active:scale-95"
-                  style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#587261,#3E5341)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(47,65,55,0.55)" }}
+                  style={{ fontFamily: F.sans, background: "linear-gradient(135deg,#94732A,#6E5219)", color: C.cream, boxShadow: "0 14px 30px -12px rgba(110,82,25,0.55)" }}
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden />
                   {sending ? "Sending…" : "Send our RSVP"}
@@ -156,7 +156,7 @@ export default function Rsvp() {
         </p>
         <div className="mt-3 flex flex-wrap justify-center gap-x-10 gap-y-3 text-lg">
           {inv.contacts.map((c) => (
-            <a key={c.phone} href={`tel:+94${c.phone.replace(/\D/g, "").slice(1)}`} style={{ color: C.green }}>
+            <a key={c.phone} href={`tel:+94${c.phone.replace(/\D/g, "").slice(1)}`} style={{ color: C.bronze }}>
               {c.name}: <span className="whitespace-nowrap font-semibold">{c.phone}</span>
             </a>
           ))}
@@ -174,7 +174,7 @@ function CountBtn({ label, onClick, disabled, children }: { label: string; onCli
       onClick={onClick}
       disabled={disabled}
       className="grid h-11 w-11 place-items-center rounded-full text-xl transition-all hover:opacity-80 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
-      style={{ background: "rgba(74, 97, 81, 0.1)", color: C.green, border: "1px solid rgba(199, 162, 75, 0.5)" }}
+      style={{ background: "rgba(150, 118, 50, 0.1)", color: C.bronze, border: "1px solid rgba(199, 162, 75, 0.5)" }}
     >
       {children}
     </button>

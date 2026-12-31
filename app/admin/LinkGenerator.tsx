@@ -7,7 +7,7 @@ import { cleanName, displayName, guestLink, MAX_NAME, PREFIXES } from "../guest"
 
 const label = "mb-1.5 block text-sm font-medium";
 const field = "w-full rounded-lg px-3.5 py-3 text-base outline-none focus:ring-2 focus:ring-[#C7A24B]/60";
-const fieldStyle = { background: "#fff", border: "1px solid rgba(74,97,81,0.3)", color: C.ink };
+const fieldStyle = { background: "#fff", border: "1px solid rgba(150, 118, 50, 0.3)", color: C.ink };
 
 const buildMessage = (name: string, link: string) => `Dear ${name} ❤️
 
@@ -69,7 +69,7 @@ export default function LinkGenerator() {
   return (
     <main className="mx-auto w-full max-w-xl px-5 py-10 sm:py-16" style={{ fontFamily: F.sans, color: C.ink }}>
       <header className="mb-8 text-center">
-        <p className="mb-2 text-xl" style={{ fontFamily: F.deco, color: C.green }}>
+        <p className="mb-2 text-xl" style={{ fontFamily: F.deco, color: C.bronze }}>
           {inv.bride} &amp; {inv.groom}
         </p>
         <h1 className="text-lg font-semibold">Invitation Link Generator</h1>
@@ -128,7 +128,7 @@ export default function LinkGenerator() {
           type="submit"
           disabled={!name}
           className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-          style={{ background: C.green, color: C.cream }}
+          style={{ background: C.bronze, color: C.cream }}
         >
           <Link2 className="h-4 w-4" aria-hidden /> Generate Link
         </button>
@@ -136,9 +136,9 @@ export default function LinkGenerator() {
 
       <section className="mt-5 rounded-2xl p-5 sm:p-7" style={{ background: C.card, border: "1px solid rgba(199,162,75,0.4)" }}>
         <h2 className={label}>Generated Link</h2>
-        <p className="mb-5 break-all rounded-lg px-3.5 py-3 text-sm" style={{ background: "rgba(143,165,139,0.16)" }}>
+        <p className="mb-5 break-all rounded-lg px-3.5 py-3 text-sm" style={{ background: "rgba(216, 190, 132, 0.16)" }}>
           {link ? (
-            <a href={link} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: C.greenDark }}>
+            <a href={link} target="_blank" rel="noopener noreferrer" className="underline" style={{ color: C.bronzeDark }}>
               {link}
             </a>
           ) : (
@@ -149,17 +149,17 @@ export default function LinkGenerator() {
         {message && (
           <>
             <h2 className={label}>Message Preview</h2>
-            <p className="mb-5 whitespace-pre-wrap break-words rounded-lg px-3.5 py-3 text-sm leading-relaxed" style={{ background: "rgba(143,165,139,0.16)" }}>
+            <p className="mb-5 whitespace-pre-wrap break-words rounded-lg px-3.5 py-3 text-sm leading-relaxed" style={{ background: "rgba(216, 190, 132, 0.16)" }}>
               {message}
             </p>
           </>
         )}
 
         <div className="flex flex-col gap-3 sm:flex-row">
-          <button type="button" disabled={!link} onClick={() => copy(link, "Link copied!")} className={copyBtn} style={{ border: `1px solid ${C.green}`, color: C.green }}>
+          <button type="button" disabled={!link} onClick={() => copy(link, "Link copied!")} className={copyBtn} style={{ border: `1px solid ${C.bronze}`, color: C.bronze }}>
             <Copy className="h-4 w-4" aria-hidden /> Copy Link Only
           </button>
-          <button type="button" disabled={!link} onClick={() => copy(message, "Message copied!")} className={copyBtn} style={{ background: C.gold, color: C.greenDark }}>
+          <button type="button" disabled={!link} onClick={() => copy(message, "Message copied!")} className={copyBtn} style={{ background: C.gold, color: C.bronzeDark }}>
             <MessageSquareText className="h-4 w-4" aria-hidden /> Copy Full Message
           </button>
         </div>
@@ -167,7 +167,7 @@ export default function LinkGenerator() {
 
       <div className="pointer-events-none fixed inset-x-0 bottom-6 flex justify-center px-5" role="status">
         {toast && (
-          <span className="rounded-full px-5 py-2.5 text-sm shadow-lg" style={{ background: C.greenDark, color: C.cream }}>
+          <span className="rounded-full px-5 py-2.5 text-sm shadow-lg" style={{ background: C.bronzeDark, color: C.cream }}>
             {toast}
           </span>
         )}

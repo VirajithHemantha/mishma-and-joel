@@ -26,17 +26,17 @@ export default function Countdown() {
   }, [target]);
 
   return (
-    <section id="countdown" className="relative overflow-hidden text-center" style={{ color: C.cream }}>
+    <section id="countdown" className="relative overflow-hidden text-center" style={{ color: C.bronze }}>
       <div
         className="relative px-6 py-16 sm:py-24"
         style={{
           background:
-            "radial-gradient(130% 95% at 50% 0%, rgba(143,165,139,0.28) 0%, transparent 58%), radial-gradient(95% 75% at 50% 122%, rgba(199,162,75,0.18) 0%, transparent 60%), linear-gradient(135deg,#4A6151 0%,#2F4137 100%)",
-          borderTop: "1px solid rgba(216,190,132,0.45)",
-          borderBottom: "1px solid rgba(216,190,132,0.45)",
+            "radial-gradient(130% 95% at 50% 0%, rgba(255,255,255,0.68) 0%, transparent 58%), radial-gradient(95% 75% at 50% 122%, rgba(199,162,75,0.18) 0%, transparent 60%), linear-gradient(135deg,#FCF6E8 0%,#E9D6AC 100%)",
+          borderTop: "1px solid rgba(184,147,74,0.45)",
+          borderBottom: "1px solid rgba(184,147,74,0.45)",
         }}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[6px] sm:inset-5" style={{ border: "1px solid rgba(216,190,132,0.32)" }} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[6px] sm:inset-5" style={{ border: "1px solid rgba(184,147,74,0.32)" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/eucalyptus-seal/countdown-floral.webp"
@@ -44,17 +44,17 @@ export default function Countdown() {
           aria-hidden="true"
           draggable={false}
           className="pointer-events-none absolute bottom-0 left-1/2 w-[min(116%,900px)] -translate-x-1/2 select-none"
-          style={{ opacity: 0.33 }}
+          style={{ opacity: 0.16 }}
         />
         <Reveal className="relative mx-auto max-w-4xl">
-          <div style={{ fontFamily: F.script, color: C.goldLight, fontSize: "clamp(1.8rem,4vw,2.6rem)" }}>We are getting</div>
+          <div style={{ fontFamily: F.script, color: "#8F6B22", fontSize: "clamp(1.8rem,4vw,2.6rem)" }}>We are getting</div>
           <h2 className="uppercase tracking-[0.26em]" style={{ fontFamily: F.serif, fontWeight: 600, fontSize: "clamp(1.7rem,3.8vw,2.8rem)" }}>
             Married
           </h2>
           <div className="mx-auto mb-9 mt-4 flex items-center justify-center gap-3">
-            <span className="h-px w-12" style={{ background: "linear-gradient(90deg,transparent,rgba(216,190,132,0.9))" }} />
+            <span className="h-px w-12" style={{ background: "linear-gradient(90deg,transparent,rgba(184,147,74,0.9))" }} />
             <span style={{ color: C.gold, fontSize: 12 }}>✦</span>
-            <span className="h-px w-12" style={{ background: "linear-gradient(-90deg,transparent,rgba(216,190,132,0.9))" }} />
+            <span className="h-px w-12" style={{ background: "linear-gradient(-90deg,transparent,rgba(184,147,74,0.9))" }} />
           </div>
 
           <div className="mx-auto grid max-w-lg grid-cols-4 gap-2.5 sm:gap-4">
@@ -65,9 +65,9 @@ export default function Countdown() {
                   key={unit}
                   className="relative flex aspect-[3/4] flex-col items-center justify-center overflow-hidden rounded-xl px-1 sm:rounded-2xl"
                   style={{
-                    background: "linear-gradient(180deg, rgba(255,253,248,0.17) 0%, rgba(255,253,248,0.045) 100%)",
-                    border: "1px solid rgba(216,190,132,0.5)",
-                    boxShadow: "0 16px 34px rgba(20,8,16,0.30), inset 0 1px 0 rgba(255,255,255,0.22)",
+                    background: "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 100%)",
+                    border: "1px solid rgba(184,147,74,0.5)",
+                    boxShadow: "0 16px 34px rgba(120,90,40,0.2), inset 0 1px 0 rgba(255,255,255,0.22)",
                     backdropFilter: "blur(3px)",
                     WebkitBackdropFilter: "blur(3px)",
                   }}
@@ -77,7 +77,7 @@ export default function Countdown() {
                       <motion.span
                         key={v}
                         className="block tabular-nums leading-none"
-                        style={{ fontFamily: F.serif, fontWeight: 600, color: "#FBF6EA", opacity: t ? 1 : 0.55 }}
+                        style={{ fontFamily: F.serif, fontWeight: 600, color: "#7A5A1E", opacity: t ? 1 : 0.55 }}
                         initial={{ y: "-60%", opacity: 0 }}
                         animate={{ y: 0, opacity: t ? 1 : 0.55 }}
                         exit={{ y: "60%", opacity: 0 }}
@@ -87,10 +87,10 @@ export default function Countdown() {
                       </motion.span>
                     </AnimatePresence>
                   </span>
-                  <span className="my-2 h-px w-6 sm:my-2.5 sm:w-8" style={{ background: "rgba(216,190,132,0.7)" }} aria-hidden="true" />
+                  <span className="my-2 h-px w-6 sm:my-2.5 sm:w-8" style={{ background: "rgba(184,147,74,0.7)" }} aria-hidden="true" />
                   <span
                     className="text-[0.5rem] uppercase tracking-[0.12em] sm:text-[0.62rem] sm:tracking-[0.24em]"
-                    style={{ fontFamily: F.sans, color: C.goldLight }}
+                    style={{ fontFamily: F.sans, color: "#8F6B22" }}
                   >
                     {unit}
                   </span>
@@ -98,8 +98,11 @@ export default function Countdown() {
               );
             })}
           </div>
-          <p className="mt-7 text-[0.72rem] uppercase tracking-[0.32em]" style={{ fontFamily: F.sans, color: "rgba(246, 239, 221, 0.78)" }}>
+          <p className="mt-7 text-[0.72rem] uppercase tracking-[0.32em]" style={{ fontFamily: F.sans, color: "#5C4213", textWrap: "balance" }}>
             Until {inv.dateLong}
+          </p>
+          <p className="mt-3 text-lg" style={{ color: C.bronzeDark, textWrap: "balance" }}>
+            Reception on <strong className="font-semibold">{inv.reception.date}</strong>, {inv.reception.time.toLowerCase().replace("pm", "PM")}
           </p>
         </Reveal>
       </div>

@@ -82,17 +82,17 @@ export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen
                 className="mb-3 uppercase leading-[1.05]"
                 style={{
                   fontFamily: F.deco,
-                  color: C.green,
-                  fontSize: "clamp(1.5rem,6.4vw,2.2rem)",
+                  color: C.bronze,
+                  fontSize: "clamp(2rem,7vw,2.9rem)",
                   letterSpacing: "0.06em",
                   textShadow: shadow,
                 }}
               >
-                <span className="block">{inv.bride} {inv.brideLast}</span>
+                <span className="block">{inv.bride}</span>
                 <span className="my-0.5 block" style={{ fontFamily: F.script, color: C.gold, textTransform: "none", fontSize: "0.72em", lineHeight: 1 }}>
                   &amp;
                 </span>
-                <span className="block">{inv.groom} {inv.groomLast}</span>
+                <span className="block">{inv.groom}</span>
               </h2>
               <p
                 className={`mb-8 italic ${guest ? "text-lg leading-snug" : "text-sm"}`}
@@ -100,7 +100,7 @@ export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen
               >
                 {guest ? (
                   <>
-                    We cordially invite <span className="inline-block max-w-full" style={{ color: C.green, fontWeight: 600 }}>{guest}</span> to celebrate our special day with us.
+                    We cordially invite <span className="inline-block max-w-full" style={{ color: C.bronze, fontWeight: 600 }}>{guest}</span> to celebrate our special day with us.
                   </>
                 ) : (
                   "Request the pleasure of your company"
@@ -115,7 +115,7 @@ export default function Curtain({ open, onOpen, guest }: { open: boolean; onOpen
                 aria-label="Open invitation"
                 style={{
                   fontFamily: F.sans,
-                  color: C.green,
+                  color: C.bronze,
                   background: "linear-gradient(135deg, #e6d5ae 0%, #D8BE84 42%, #C7A24B 100%)",
                   boxShadow:
                     "0 16px 38px rgba(150, 120, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(199, 162, 75, 0.9), 0 0 24px rgba(216, 190, 132, 0.38)",

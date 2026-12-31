@@ -25,7 +25,7 @@ export function SectionTitle({ eyebrow, first, accent }: { eyebrow: string; firs
       </span>
       <h2
         className="leading-tight"
-        style={{ fontFamily: F.deco, fontWeight: 600, color: C.green, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
+        style={{ fontFamily: F.deco, fontWeight: 600, color: C.bronze, fontSize: "clamp(1.5rem,3.6vw,2.5rem)", letterSpacing: "0.07em" }}
       >
         {first} <span style={{ color: C.gold }}>{accent}</span>
       </h2>
